@@ -1,0 +1,118 @@
+{
+  "case_id": "CASE_DEMO_001",
+  "case_number": "CASE_001",
+  "customer_name": "Emily Catherine Johnson",
+  "status": "APPROVED",
+  "documents": [
+    {
+      "document_type": "PASSPORT",
+      "file_name": "scenario1_passport.png",
+      "file_path": "data/samples/scenario1_passport.png",
+      "extraction_status": "COMPLETED"
+    },
+    {
+      "document_type": "UTILITY_BILL",
+      "file_name": "scenario1_utility_bill.png",
+      "file_path": "data/samples/scenario1_utility_bill.png",
+      "extraction_status": "COMPLETED"
+    }
+  ],
+  "extracted_entities": [
+    {
+      "full_name": "Emily Catherine Johnson",
+      "date_of_birth": "1990-03-15",
+      "address": "42 Maple Street, Toronto, ON M5V 2T6, Canada",
+      "nationality": "Canada",
+      "document_number": "AB123456",
+      "document_type": "PASSPORT",
+      "confidence": 92.5
+    },
+    {
+      "full_name": "Emily C. Johnson",
+      "address": "42 Maple Street, Toronto, ON M5V 2T6",
+      "document_type": "UTILITY_BILL",
+      "confidence": 85.0
+    }
+  ],
+  "customer_profile": {
+    "full_name": "Emily Catherine Johnson",
+    "date_of_birth": "1990-03-15",
+    "address": "42 Maple Street, Toronto, ON M5V 2T6, Canada",
+    "nationality": "Canada",
+    "document_number": "AB123456",
+    "occupation": "Software Engineer",
+    "resolved_from": 2
+  },
+  "agent_runs": [],
+  "evidence": [
+    {
+      "agent_name": "Document Extraction Agent",
+      "title": "Document Extracted: PASSPORT",
+      "finding": "Extracted 6/8 fields from scenario1_passport.png.",
+      "confidence": 92.5,
+      "evidence_type": "EXTRACTION",
+      "source": "Vision Model OCR",
+      "timestamp": "2026-06-11T16:39:29.581189"
+    },
+    {
+      "agent_name": "Identity Verification Agent",
+      "title": "Identity VERIFIED",
+      "finding": "Name match: 94% | Address match: 100% | DOB: Match | Overall: 96.6%.",
+      "confidence": 96.6,
+      "evidence_type": "VERIFICATION",
+      "source": "Identity Agent",
+      "timestamp": "2026-06-11T16:39:29.581189"
+    },
+    {
+      "agent_name": "Compliance Screening Agent",
+      "title": "PEP Clear",
+      "finding": "No PEP matches found.",
+      "confidence": 95.0,
+      "evidence_type": "SCREENING",
+      "source": "PEP Database",
+      "timestamp": "2026-06-11T16:39:29.581189"
+    },
+    {
+      "agent_name": "Compliance Screening Agent",
+      "title": "Sanctions Clear",
+      "finding": "No sanctions matches found.",
+      "confidence": 95.0,
+      "evidence_type": "SCREENING",
+      "source": "Sanctions Database",
+      "timestamp": "2026-06-11T16:39:29.581189"
+    },
+    {
+      "agent_name": "Risk Scoring Agent",
+      "title": "Risk Score: 5/100 (LOW)",
+      "finding": "Score 5/100. Level: LOW.",
+      "confidence": 90.0,
+      "evidence_type": "RISK",
+      "source": "Risk Scoring Engine",
+      "timestamp": "2026-06-11T16:39:29.581189"
+    },
+    {
+      "agent_name": "Decision Agent",
+      "title": "Decision: APPROVE",
+      "finding": "Recommendation: APPROVE (Confidence: 95%).",
+      "confidence": 95.0,
+      "evidence_type": "DECISION",
+      "source": "Decision Agent",
+      "timestamp": "2026-06-11T16:39:29.581189"
+    }
+  ],
+  "screening_matches": [],
+  "adverse_media_hits": [],
+  "risk_assessment": {
+    "score": 5,
+    "risk_level": "LOW",
+    "factors": []
+  },
+  "decision": {
+    "recommendation": "APPROVE",
+    "confidence": 95.0,
+    "rationale": "Low-risk Canadian customer with clean screening and strong identity verification."
+  },
+  "reviews": [],
+  "created_at": "2026-06-10T09:15:00",
+  "completed_at": "2026-06-10T09:15:42"
+}

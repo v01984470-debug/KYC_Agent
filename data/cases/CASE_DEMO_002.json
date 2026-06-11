@@ -1,0 +1,106 @@
+{
+  "case_id": "CASE_DEMO_002",
+  "case_number": "CASE_002",
+  "customer_name": "Andrei Nikolaevich Petrov",
+  "status": "REVIEW_REQUIRED",
+  "documents": [
+    {
+      "document_type": "PASSPORT",
+      "file_name": "scenario2_passport.png",
+      "file_path": "data/samples/scenario2_passport.png",
+      "extraction_status": "COMPLETED"
+    }
+  ],
+  "extracted_entities": [
+    {
+      "full_name": "Andrei Nikolaevich Petrov",
+      "date_of_birth": "1978-11-22",
+      "address": "Ulitsa Tverskaya 15, Moscow, Russia",
+      "nationality": "Russia",
+      "document_number": "RF7891234",
+      "document_type": "PASSPORT",
+      "confidence": 88.0
+    }
+  ],
+  "customer_profile": {
+    "full_name": "Andrei Nikolaevich Petrov",
+    "date_of_birth": "1978-11-22",
+    "address": "Ulitsa Tverskaya 15, Moscow, Russia",
+    "nationality": "Russia",
+    "document_number": "RF7891234",
+    "occupation": "Import/Export Manager",
+    "resolved_from": 1
+  },
+  "agent_runs": [],
+  "evidence": [
+    {
+      "agent_name": "Compliance Screening Agent",
+      "title": "PEP Match Detected",
+      "finding": "PEP Screening: 1 potential match. Highest: Andrei Petrovich Volkov (78.3% similarity).",
+      "confidence": 78.3,
+      "evidence_type": "SCREENING",
+      "source": "PEP Database",
+      "timestamp": "2026-06-11T16:39:29.582182"
+    },
+    {
+      "agent_name": "Risk Scoring Agent",
+      "title": "Risk Score: 62/100 (MEDIUM)",
+      "finding": "Score 62/100. Level: MEDIUM.",
+      "confidence": 90.0,
+      "evidence_type": "RISK",
+      "source": "Risk Scoring Engine",
+      "timestamp": "2026-06-11T16:39:29.582182"
+    },
+    {
+      "agent_name": "Decision Agent",
+      "title": "Decision: REVIEW",
+      "finding": "Recommendation: REVIEW (Confidence: 50%).",
+      "confidence": 50.0,
+      "evidence_type": "DECISION",
+      "source": "Decision Agent",
+      "timestamp": "2026-06-11T16:39:29.582182"
+    }
+  ],
+  "screening_matches": [
+    {
+      "list_type": "PEP",
+      "matched_name": "Andrei Petrovich Volkov",
+      "matched_entry": {
+        "position": "Deputy Minister of Trade",
+        "country": "Russia"
+      },
+      "similarity_score": 78.3,
+      "match_details": "Name: 78% | Country: Match"
+    }
+  ],
+  "adverse_media_hits": [],
+  "risk_assessment": {
+    "score": 62,
+    "risk_level": "MEDIUM",
+    "factors": [
+      {
+        "name": "PEP Match (Potential)",
+        "score_contribution": 15,
+        "description": "Potential match: Andrei Petrovich Volkov (78%)"
+      },
+      {
+        "name": "High Risk Country",
+        "score_contribution": 15,
+        "description": "Russia \u2014 HIGH risk"
+      },
+      {
+        "name": "Missing Documents",
+        "score_contribution": 12,
+        "description": "Fewer than 2 documents provided"
+      }
+    ]
+  },
+  "decision": {
+    "recommendation": "REVIEW",
+    "confidence": 50.0,
+    "rationale": "PEP proximity, high-risk country, and missing secondary document require manual review."
+  },
+  "reviews": [],
+  "created_at": "2026-06-10T11:30:00",
+  "completed_at": "2026-06-10T11:31:05"
+}

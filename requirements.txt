@@ -1,0 +1,8 @@
+gradio
+openai
+pydantic
+pymupdf
+pillow
+rapidfuzz
+jellyfish
+pandas
